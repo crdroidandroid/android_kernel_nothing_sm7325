@@ -3834,6 +3834,20 @@ static int send_afe_cal_type(int cal_index, int port_id)
 		goto unlock;
 	}
 
+	if (cal_block->cal_data.size == 0) {
+		/*
+		 * The ACDB file may carry an empty entry for this AFE cal
+		 * index; the stock data for this platform does for
+		 * AFE_COMMON_RX_CAL and AFE_COMMON_TX_CAL.  There is
+		 * nothing to send, and afe_send_cal_block() would report
+		 * -EINVAL for the empty block, which is not an error.
+		 */
+		pr_debug("%s: no AFE cal data, cal_index %d, port 0x%x\n",
+			__func__, cal_index, port_id);
+		ret = 0;
+		goto unlock;
+	}
+
 	pr_debug("%s: Sending cal_index cal %d\n", __func__, cal_index);
 
 	ret = remap_cal_data(cal_block, cal_index);
