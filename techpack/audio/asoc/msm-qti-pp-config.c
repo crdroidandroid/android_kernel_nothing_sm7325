@@ -1239,7 +1239,13 @@ int msm_adsp_init_mixer_ctl_adm_pp_event_queue(struct snd_soc_pcm_runtime *rtd)
 	kctl = snd_soc_card_get_kcontrol(rtd->card, mixer_str);
 	kfree(mixer_str);
 	if (!kctl) {
-		pr_err("%s: failed to get kctl.\n", __func__);
+		/*
+		 * "ADSP COPP Callback Event" is only registered by the
+		 * automotive routing component, so on phone platforms it
+		 * is expected to be missing.  Nothing was queued.
+		 */
+		pr_debug("%s: no ADM callback kctl, callbacks unavailable.\n",
+			__func__);
 		ret = -EINVAL;
 		goto done;
 	}
@@ -1293,7 +1299,9 @@ int msm_adsp_clean_mixer_ctl_adm_pp_event_queue(struct snd_soc_pcm_runtime *rtd)
 	kctl = snd_soc_card_get_kcontrol(rtd->card, mixer_str);
 	kfree(mixer_str);
 	if (!kctl) {
-		pr_err("%s: failed to get kctl.\n", __func__);
+		/* The ADM callback control is optional, see init. */
+		pr_debug("%s: no ADM callback kctl, nothing to clean.\n",
+			__func__);
 		ret = -EINVAL;
 		goto done;
 	}
