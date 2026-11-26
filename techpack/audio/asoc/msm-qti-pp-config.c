@@ -1180,7 +1180,13 @@ int msm_adsp_clean_mixer_ctl_pp_event_queue(struct snd_soc_pcm_runtime *rtd)
 	kctl = snd_soc_card_get_kcontrol(rtd->card, mixer_str);
 	kfree(mixer_str);
 	if (!kctl) {
-		pr_err("%s: failed to get kctl.\n", __func__);
+		/*
+		 * The callback control is optional: it is only created for
+		 * front-end PCMs that register it.  Nothing was queued for
+		 * this stream, so there is nothing to clean.
+		 */
+		pr_debug("%s: no kctl for this PCM, nothing to clean.\n",
+			__func__);
 		ret = -EINVAL;
 		goto done;
 	}
