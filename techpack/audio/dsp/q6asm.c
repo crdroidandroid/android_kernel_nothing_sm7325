@@ -939,7 +939,13 @@ static struct cal_block_data *q6asm_find_cal_by_buf_number(int cal_index,
 			}
 		}
 	}
-	pr_err("%s: Can't find ASM Cal for cal_index %d app_type %d buffer_number %d\n",
+/*
+ * A miss here is not an error for ASM_AUDSTRM_CAL: the callers fall back
+ * to an app_type-only lookup (and only report a failure if that also
+ * misses), so log at debug level instead of spamming KERN_ERR for an
+ * optional per-path/per-fedai_id override that the ACDB may not have.
+ */
+	pr_debug("%s: Can't find ASM Cal for cal_index %d app_type %d buffer_number %d\n",
 			__func__, cal_index, app_type, buffer_idx_w_path);
 
 	return NULL;
