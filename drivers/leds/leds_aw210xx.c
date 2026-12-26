@@ -1796,8 +1796,9 @@ static ssize_t aw210xx_video_leds_effect_store(struct device *dev,
 	if (rc < 0)
 		return rc;
 
-	AW_INFO("aw210xx->video_effect: %d val: %d\n", aw210xx->video_effect, val);
-	if(aw210xx->video_effect != val){
+	if (aw210xx->video_effect != val) {
+		AW_INFO("aw210xx->video_effect: %d val: %d\n",
+			aw210xx->video_effect, val);
 		if (val == 1){
 			aw210xx->video_effect = 1;
 			queue_work(aw210xx->video_workqueue, &aw210xx->video_effect_work);

@@ -6689,7 +6689,7 @@ __wlan_hdd_cfg80211_get_logger_supp_feature(struct wiphy *wiphy,
 		features |= WIFI_LOGGER_PACKET_FATE_SUPPORTED;
 		hdd_debug("Supported logger features: 0x%0x", features);
 	} else {
-		hdd_info("Ring buffer disable");
+		hdd_debug("Ring buffer disable");
 	}
 
 	reply_skb = cfg80211_vendor_cmd_alloc_reply_skb(wiphy,
