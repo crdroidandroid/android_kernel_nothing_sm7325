@@ -1452,6 +1452,8 @@ static int register_switch_device(struct qti_flash_led *led,
 	snode->led = led;
 	snode->cdev.brightness_set = qti_flash_led_switch_brightness_set;
 	snode->cdev.brightness_get = qti_flash_led_brightness_get;
+	/* The camera driver needs the trigger after a sysfs torch off */
+	snode->cdev.flags |= LED_KEEP_TRIGGER;
 
 	rc = devm_led_classdev_register(&led->pdev->dev, &snode->cdev);
 	if (rc < 0) {
